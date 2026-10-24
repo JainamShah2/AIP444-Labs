@@ -97,7 +97,7 @@ def read_github_files(params: dict[str, Any] | list[dict[str, Any]]) -> str:
     results: list[str] = []
 
     for idx, file_spec in enumerate(files):
-        # 1. Parameter extraction and validation
+        # Parameter extraction and validation
         owner = file_spec.get("owner")
         repo = file_spec.get("repo")
         path = file_spec.get("path")
@@ -123,7 +123,7 @@ def read_github_files(params: dict[str, Any] | list[dict[str, Any]]) -> str:
         elif max_lines > 5000:
             max_lines = 5000
 
-        # 2. Fetch raw file content
+        # Fetch raw file content
         raw_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{cleaned_path}"
 
         try:
@@ -155,7 +155,7 @@ def read_github_files(params: dict[str, Any] | list[dict[str, Any]]) -> str:
             )
             continue
 
-        # 3. Handle line slicing and numbering
+        # Handle line slicing and numbering
         all_lines = content.splitlines()
         total_lines = len(all_lines)
 
@@ -176,7 +176,7 @@ def read_github_files(params: dict[str, Any] | list[dict[str, Any]]) -> str:
                 for i, line in enumerate(selected_lines)
             )
 
-        # 4. XML Formatting
+        # XML Formatting
         xml_output = (
             f'<file repo="{owner}/{repo}" ref="{ref}" path="{cleaned_path}" '
             f'lines="{actual_range}" total-lines="{total_lines}">\n'

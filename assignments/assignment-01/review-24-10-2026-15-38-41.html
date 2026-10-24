@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Code Review Findings - assignments/assignment-01/bad_code.py</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 1rem;
+    background: #f9f9f9;
+    color: #222;
+  }
+  h1 {
+    color: #004080;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 1rem;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #004080;
+    color: white;
+  }
+  tr:nth-child(even) {
+    background-color: #e9f0fb;
+  }
+  .severity-critical {
+    color: #b00020;
+    font-weight: bold;
+  }
+  .severity-warn {
+    color: #b36b00;
+    font-weight: bold;
+  }
+  .severity-info {
+    color: #00529b;
+    font-weight: bold;
+  }
+  .category-maintainability {
+    color: #007a00;
+  }
+  .category-security {
+    color: #b00020;
+  }
+  .category-architecture {
+    color: #b36b00;
+  }
+  .explanation {
+    margin-top: 0.25rem;
+    margin-bottom: 0.5rem;
+  }
+  .recommendation {
+    font-style: italic;
+    color: #004080;
+  }
+</style>
+</head>
+<body>
+<h1>Code Review Findings</h1>
+<p><strong>File:</strong> assignments/assignment-01/bad_code.py</p>
+<p><strong>Mode:</strong> Verified review of Maintainability Critic and Senior Architect reports against source code</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Line</th>
+      <th>Severity</th>
+      <th>Category</th>
+      <th>Issue</th>
+      <th>Explanation</th>
+      <th>Recommendation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>5-9</td>
+      <td class="severity-warn">Warn</td>
+      <td class="category-maintainability">Maintainability</td>
+      <td>Unclear variable name <code>x</code> in <code>calculate_total</code></td>
+      <td class="explanation">The variable <code>x</code> is used to accumulate the sum of prices but its name does not convey this purpose, reducing code readability.</td>
+      <td class="recommendation">Rename <code>x</code> to <code>total</code> or a similarly descriptive name to improve clarity.</td>
+    </tr>
+    <tr>
+      <td>5-9</td>
+      <td class="severity-warn">Warn</td>
+      <td class="category-maintainability">Maintainability / Architecture</td>
+      <td>Return type mismatch in <code>calculate_total</code></td>
+      <td class="explanation">The function signature declares a return type of <code>int</code>, but the function returns a float value (sum of floats). This causes a type inconsistency.</td>
+      <td class="recommendation">Either change the return type annotation to <code>float</code> or cast the return value to <code>int</code> if integer output is intended.</td>
+    </tr>
+    <tr>
+      <td>13</td>
+      <td class="severity-critical">Critical</td>
+      <td class="category-security">Security</td>
+      <td>Hardcoded API key in source code</td>
+      <td class="explanation">The API key is embedded directly in the source code, risking exposure in version control systems or logs.</td>
+      <td class="recommendation">Remove the hardcoded key and load it securely from environment variables or a secrets management system.</td>
+    </tr>
+    <tr>
+      <td>15</td>
+      <td class="severity-warn">Warn</td>
+      <td class="category-architecture">Architecture</td>
+      <td>Hardcoded input values in <code>main</code> function</td>
+      <td class="explanation">The <code>main</code> function calls <code>calculate_total</code> with fixed values, limiting flexibility and reusability.</td>
+      <td class="recommendation">Modify <code>main</code> to accept parameters or input dynamically to improve adaptability.</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
