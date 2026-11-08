@@ -59,6 +59,6 @@ async def generate_cards(request: GenerateRequest):
         raise HTTPException(status_code=500, detail=str(error)) from error
 
 if __name__ == "__main__":
-    print("🚀 Server running on http://localhost:3000")
+    print("Server running on http://localhost:3000")
     # Uvicorn runs the FastAPI app and listens on port 3000.
     uvicorn.run(app, host="0.0.0.0", port=3000)
