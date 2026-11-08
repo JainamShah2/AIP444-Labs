@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Code Review Findings - assignments/assignment-01/bad_code.py</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 1rem;
+    background: #f9f9f9;
+    color: #222;
+  }
+  h1 {
+    color: #004d99;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 1rem;
+  }
+  th, td {
+    border: 1px solid #bbb;
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #004d99;
+    color: white;
+  }
+  tr:nth-child(even) {
+    background-color: #e6f0ff;
+  }
+  .severity-critical {
+    color: #b30000;
+    font-weight: bold;
+  }
+  .severity-warn {
+    color: #cc7a00;
+    font-weight: bold;
+  }
+  .severity-info {
+    color: #0066cc;
+    font-weight: bold;
+  }
+  .category {
+    font-style: italic;
+    color: #555;
+  }
+  .path {
+    font-family: monospace;
+    color: #333;
+  }
+  .line {
+    font-family: monospace;
+    color: #666;
+  }
+</style>
+</head>
+<body>
+<h1>Code Review Findings</h1>
+<p><strong>Source:</strong> <code>assignments/assignment-01/bad_code.py</code></p>
+<p><strong>Mode:</strong> Combined review from Maintainability Critic and Senior Architect</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Severity</th>
+      <th>Category</th>
+      <th>Location</th>
+      <th>Explanation</th>
+      <th>Recommendation</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="severity-warn">Warn</td>
+      <td class="category">Maintainability</td>
+      <td class="path">assignments/assignment-01/bad_code.py<br /><span class="line">Line 5</span></td>
+      <td>The variable <code>x</code> in <code>calculate_total</code> is unclear and does not convey its purpose well.</td>
+      <td>Rename <code>x</code> to a more descriptive name such as <code>total_sum</code> or <code>total</code> to improve readability.</td>
+    </tr>
+    <tr>
+      <td class="severity-critical">Critical</td>
+      <td class="category">Maintainability</td>
+      <td class="path">assignments/assignment-01/bad_code.py<br /><span class="line">Line 5</span></td>
+      <td>The function <code>calculate_total</code> is annotated to return <code>int</code> but actually returns a <code>float</code> value, which is inconsistent and can cause confusion or bugs.</td>
+      <td>Update the return type annotation of <code>calculate_total</code> to <code>float</code> to match the actual return value.</td>
+    </tr>
+    <tr>
+      <td class="severity-critical">Critical</td>
+      <td class="category">Security</td>
+      <td class="path">assignments/assignment-01/bad_code.py<br /><span class="line">Line 12</span></td>
+      <td>Hardcoded API key is present in the source code, risking exposure in version control systems or logs.</td>
+      <td>Remove the hardcoded API key and load it securely from environment variables or a secrets management system.</td>
+    </tr>
+    <tr>
+      <td class="severity-warn">Warn</td>
+      <td class="category">Architecture</td>
+      <td class="path">assignments/assignment-01/bad_code.py<br /><span class="line">Line 16</span></td>
+      <td>The <code>main</code> function calls <code>calculate_total</code> with fixed values, limiting flexibility and reusability.</td>
+      <td>Modify <code>main</code> to accept input dynamically or parameters to improve adaptability and reusability.</td>
+    </tr>
+  </tbody>
+</table>
+
+</body>
+</html>
