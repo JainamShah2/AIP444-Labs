@@ -10,6 +10,17 @@ class DataURIError(ValueError):
 
 class MediaType(str, Enum):
     """All MIME types supported by this library."""
+
+    # Python 3.12+ changed str+Enum formatting so that f"{member}" returns
+    # "ClassName.NAME" rather than the string value.  Restore the pre-3.12
+    # behaviour so that f"{MediaType.PNG}" == "image/png" everywhere,
+    # including inside f-strings used in tests and in DataURI.raw.
+    def __str__(self) -> str:          # type: ignore[override]
+        return self.value
+
+    def __format__(self, format_spec: str) -> str:   # type: ignore[override]
+        return self.value.__format__(format_spec)
+
     PNG = "image/png"
     JPEG = "image/jpeg"
     GIF = "image/gif"
