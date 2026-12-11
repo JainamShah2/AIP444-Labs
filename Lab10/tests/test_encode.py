@@ -217,6 +217,19 @@ class TestEncodeFileExtensions:
         result = encode_file(str(p))
         assert result.media_type == "image/png"
 
+    def test_multi_dot_name_uses_final_extension(self, tmp_path):
+        # Path("my.photo.v2.JPEG").suffix == ".JPEG" → stripped+lowered → "jpeg"
+        p = tmp_path / "my.photo.v2.JPEG"
+        p.write_bytes(PNG_BYTES)
+        assert encode_file(p).media_type == "image/jpeg"
+
+    def test_unsupported_final_extension_in_multi_dot_name_raises(self, tmp_path):
+        # Path("photo.png.bak").suffix == ".bak" — not in EXTENSION_TO_MIME
+        p = tmp_path / "photo.png.bak"
+        p.write_bytes(PNG_BYTES)
+        with pytest.raises(DataURIError):
+            encode_file(p)
+
 
 class TestEncodeFileSizeLimits:
     def test_exactly_one_mib_is_accepted(self, tmp_path):
@@ -224,6 +237,12 @@ class TestEncodeFileSizeLimits:
         p.write_bytes(b"\x00" * MAX_MEDIA_BYTES)
         result = encode_file(p)
         assert result.byte_length == MAX_MEDIA_BYTES
+
+    def test_one_byte_file_is_accepted(self, tmp_path):
+        p = tmp_path / "tiny.png"
+        p.write_bytes(b"\x00")
+        result = encode_file(p)
+        assert result.byte_length == 1
 
     def test_one_byte_over_limit_raises(self, tmp_path):
         p = tmp_path / "toobig.png"
@@ -257,6 +276,25 @@ class TestEncodeFileErrors:
         with pytest.raises(OSError) as exc_info:
             encode_file(p)
         assert not isinstance(exc_info.value, DataURIError)
+
+
+# ===========================================================================
+# Group 11 – encode_file: binary fidelity with CRLF and non-ASCII bytes
+# ===========================================================================
+class TestEncodeFileBinaryPreservation:
+    """encode_file must read in binary mode so that every byte — including
+    Windows CRLF (\r\n) sequences and non-ASCII UTF-8 code units — survives
+    the encode → decode round-trip unchanged."""
+
+    def test_crlf_and_non_ascii_utf8_bytes_preserved(self, tmp_path):
+        # \xc3\xa9 is the two-byte UTF-8 encoding of 'é'.
+        # Text-mode reading would silently convert \r\n → \n on Windows.
+        payload = b"<svg>\r\n\xc3\xa9\r\n</svg>"
+        p = tmp_path / "crlf.svg"
+        p.write_bytes(payload)
+        result = encode_file(p)
+        assert result.byte_length == len(payload)
+        assert base64.b64decode(result.base64) == payload
 
 
 # ===========================================================================
@@ -298,6 +336,12 @@ class TestEncodeBytesValid:
     def test_byte_length_matches_decoded_base64(self):
         result = encode_bytes(PNG_BYTES, "image/png")
         assert result.byte_length == len(base64.b64decode(result.base64))
+
+    def test_one_byte_payload_is_accepted(self):
+        # Minimum valid payload: a single byte must round-trip exactly.
+        result = encode_bytes(b"\x00", "image/png")
+        assert result.byte_length == 1
+        assert base64.b64decode(result.base64) == b"\x00"
 
 
 class TestEncodeBytesErrors:

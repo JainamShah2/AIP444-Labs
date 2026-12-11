@@ -122,7 +122,7 @@ class TestParseDataURIValidFields:
         assert result.byte_length == len(base64.b64decode(result.base64))
 
     def test_one_byte_uri_accepted(self):
-        uri = f"data:image/png;base64,{base64.b64encode(b'\\x00').decode()}"
+        uri = f"data:image/png;base64,{base64.b64encode(b'\x00').decode()}"
         result = parse_data_uri(uri)
         assert result.byte_length == 1
 
@@ -131,6 +131,13 @@ class TestParseDataURIValidFields:
         uri = f"data:image/png;base64,{b64}"
         result = parse_data_uri(uri)
         assert result.byte_length == MAX_MEDIA_BYTES
+
+    def test_no_padding_payload_is_accepted(self):
+        # b"abc" encodes to exactly 4 Base64 characters with no padding needed.
+        # "YWJj" must be accepted and round-trip to b"abc".
+        result = parse_data_uri("data:image/png;base64,YWJj")
+        assert result.byte_length == 3
+        assert base64.b64decode(result.base64) == b"abc"
 
 
 # ===========================================================================
@@ -241,6 +248,18 @@ class TestParseDataURIBase64Errors:
         with pytest.raises(DataURIError):
             parse_data_uri(self._uri("//9="))
 
+    def test_noncanonical_padding_bits_yr_raises(self):
+        # b"a" (0x61) encodes canonically as "YQ==".
+        # "YR==" has 'R' (value 17, lower 4 bits = 0001 ≠ 0000) in place of 'Q'.
+        # Python's b64decode silently accepts it; this library must not.
+        with pytest.raises(DataURIError):
+            parse_data_uri(self._uri("YR=="))
+
+    def test_missing_padding_yq_raises(self):
+        # "YQ" encodes one byte but omits the required "==" padding suffix.
+        with pytest.raises(DataURIError):
+            parse_data_uri(self._uri("YQ"))
+
     def test_canonical_payload_re_encodes_identically(self):
         # Decoding and re-encoding must reproduce the original payload exactly.
         result = parse_data_uri(PNG_URI)
@@ -285,6 +304,15 @@ class TestDecodeToBytes:
         b64 = base64.b64encode(PNG_BYTES).decode()
         with pytest.raises(DataURIError):
             decode_to_bytes(f"data:application/octet-stream;base64,{b64}")
+
+    def test_crlf_and_non_ascii_utf8_bytes_preserved(self):
+        # \xc3\xa9 is the two-byte UTF-8 encoding of 'é'.
+        # Both the CRLF sequences and the high bytes must survive decode
+        # completely unchanged.
+        payload = b"<svg>\r\n\xc3\xa9\r\n</svg>"
+        b64 = base64.b64encode(payload).decode()
+        uri = f"data:image/svg+xml;base64,{b64}"
+        assert decode_to_bytes(uri) == payload
 
 
 # ===========================================================================
@@ -335,6 +363,14 @@ class TestDecodeToFile:
         with pytest.raises(OSError) as exc_info:
             decode_to_file(PNG_URI, out)
         assert not isinstance(exc_info.value, DataURIError)
+
+    def test_missing_parent_raises_file_not_found_error(self, tmp_path):
+        # FileNotFoundError is the specific OSError subclass that open(..., "xb")
+        # raises when a parent directory does not exist.  Asserting the precise
+        # type confirms the OS error is preserved as-is, not wrapped or replaced.
+        out = tmp_path / "no_such_dir" / "out.png"
+        with pytest.raises(FileNotFoundError):
+            decode_to_file(PNG_URI, out)
 
     def test_invalid_uri_raises_data_uri_error(self, tmp_path):
         out = tmp_path / "out.png"
