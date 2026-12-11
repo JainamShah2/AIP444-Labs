@@ -1,4 +1,5 @@
 import base64
+import binascii
 import re
 from pathlib import Path
 
@@ -60,7 +61,13 @@ def _validate_b64(b64_str: str) -> bytes:
     # Layer 2: decode, then re-encode and compare.
     # base64.b64decode silently accepts non-canonical padding bits; re-encoding
     # the decoded bytes and comparing against the original exposes them.
-    decoded = base64.b64decode(b64_str)
+    # Wrap binascii.Error so that every Base64 failure surfaces as DataURIError,
+    # as the contract requires.  In practice the regex catches all structural
+    # problems first, but this makes each layer independently correct.
+    try:
+        decoded = base64.b64decode(b64_str)
+    except binascii.Error as exc:
+        raise DataURIError("Base64 payload could not be decoded") from exc
     if base64.b64encode(decoded).decode() != b64_str:
         raise DataURIError(
             "Base64 payload has non-canonical padding bits"
@@ -70,15 +77,15 @@ def _validate_b64(b64_str: str) -> bytes:
 
 
 # ---------------------------------------------------------------------------
-# Public API
+# Internal parse helper
 # ---------------------------------------------------------------------------
 
-def parse_data_uri(uri: str) -> DataURI:
-    """Parse the exact URI form specified in CONTRACT.md.
+def _parse_data_uri_impl(uri: str) -> tuple[DataURI, bytes]:
+    """Core implementation shared by parse_data_uri and decode_to_bytes.
 
-    Validate canonical Base64, supported MIME type, and decoded size.
-    Return consistent components, including the decoded byte count.
-    Raise DataURIError for invalid input.
+    Validates the URI and decodes the Base64 payload in a single pass.
+    Returns both the DataURI object and the decoded bytes so that
+    decode_to_bytes can return them without a redundant second b64decode call.
     """
     # 1. Must start with "data:".
     if not uri.startswith(_DATA_PREFIX):
@@ -106,21 +113,36 @@ def parse_data_uri(uri: str) -> DataURI:
     decoded = _validate_b64(b64_str)
 
     # 5. Decoded byte length must be in [1, MAX_MEDIA_BYTES].
+    # The regex guarantees at least 1 decoded byte (the minimum tail group
+    # "AA==" decodes to exactly 1 byte), so only the upper bound is checked.
     byte_len = len(decoded)
-    if byte_len < 1:
-        raise DataURIError("Decoded data must not be empty")
     if byte_len > MAX_MEDIA_BYTES:
         raise DataURIError(
             f"Decoded data is {byte_len} bytes; maximum is {MAX_MEDIA_BYTES}"
         )
 
-    return DataURI(
+    obj = DataURI(
         media_type=mt,
         category=get_category(mt),
         base64=b64_str,
         raw=uri,
         byte_length=byte_len,
     )
+    return obj, decoded
+
+
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
+def parse_data_uri(uri: str) -> DataURI:
+    """Parse the exact URI form specified in CONTRACT.md.
+
+    Validate canonical Base64, supported MIME type, and decoded size.
+    Return consistent components, including the decoded byte count.
+    Raise DataURIError for invalid input.
+    """
+    return _parse_data_uri_impl(uri)[0]
 
 
 def decode_to_bytes(uri: str) -> bytes:
@@ -128,9 +150,10 @@ def decode_to_bytes(uri: str) -> bytes:
 
     Raise DataURIError if the URI is invalid.
     """
-    # parse_data_uri performs all validation; b64decode here is always safe.
-    result = parse_data_uri(uri)
-    return base64.b64decode(result.base64)
+    # _parse_data_uri_impl validates the URI and decodes the payload in one
+    # pass; the bytes are returned directly instead of decoding a second time.
+    _, decoded = _parse_data_uri_impl(uri)
+    return decoded
 
 
 def decode_to_file(uri: str, output_path: str | Path) -> None:

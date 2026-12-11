@@ -150,10 +150,20 @@ class TestEncodeFileDataURIFields:
         assert result.byte_length == len(base64.b64decode(result.base64))
 
     def test_base64_field_uses_standard_alphabet(self):
-        result = encode_file(PNG_PATH)
-        assert re.fullmatch(r"[A-Za-z0-9+/]+=*", result.base64), (
-            "base64 field must use standard alphabet (not URL-safe)"
-        )
+        # Verify that + and / (not the URL-safe substitutes - and _) are used.
+        # bytes([0xfb, 0xef, 0xbe]) encodes to '++++' in standard Base64
+        # and to '----' in URL-safe Base64, so this definitively exercises
+        # character value 62 (+).
+        # bytes([0xff]) encodes to '/w==' in standard and '_w==' in URL-safe,
+        # definitively exercising character value 63 (/).
+        plus_result  = encode_bytes(bytes([0xfb, 0xef, 0xbe]), "image/png")
+        slash_result = encode_bytes(bytes([0xff]), "image/png")
+        assert "+" in plus_result.base64,  "standard Base64 must use '+', not '-'"
+        assert "/" in slash_result.base64, "standard Base64 must use '/', not '_'"
+        assert "-" not in plus_result.base64
+        assert "_" not in slash_result.base64
+        # The PNG fixture must also contain only standard-alphabet characters.
+        assert re.fullmatch(r"[A-Za-z0-9+/]+=*", encode_file(PNG_PATH).base64)
 
 
 class TestEncodeFileExtensions:

@@ -1,5 +1,7 @@
+import base64 as _base64
+import binascii
 from enum import Enum
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 MAX_MEDIA_BYTES = 1_048_576
 
@@ -58,6 +60,46 @@ class DataURI(BaseModel):
         if not value.startswith("data:"):
             raise ValueError("raw must start with 'data:'")
         return value
+
+    @model_validator(mode="after")
+    def check_cross_field_consistency(self) -> "DataURI":
+        """Enforce that all fields are mutually consistent.
+
+        Runs after every individual field validator; raises ValueError
+        (Pydantic wraps it in ValidationError) if any invariant is broken.
+        Guards against direct construction with mismatched fields — the public
+        API (encode_*, parse_data_uri) always produces consistent objects.
+        """
+        # (1) category must match the MIME-type prefix.
+        # get_category is defined at module level after this class; name
+        # resolution happens at call time so it is always available.
+        expected_category = get_category(self.media_type)
+        if self.category != expected_category:
+            raise ValueError(
+                f"category {self.category.value!r} is inconsistent with "
+                f"media_type {self.media_type.value!r}"
+            )
+
+        # (2) raw must equal the canonical URI form for these components.
+        expected_raw = f"data:{self.media_type.value};base64,{self.base64}"
+        if self.raw != expected_raw:
+            raise ValueError(
+                "raw does not match canonical form "
+                "'data:<media_type>;base64,<base64>'"
+            )
+
+        # (3) byte_length must equal the actual decoded byte count.
+        try:
+            actual_len = len(_base64.b64decode(self.base64, validate=True))
+        except binascii.Error:
+            raise ValueError("base64 field is not valid standard Base64")
+        if actual_len != self.byte_length:
+            raise ValueError(
+                f"byte_length {self.byte_length} does not match "
+                f"actual decoded length {actual_len}"
+            )
+
+        return self
 
 
 EXTENSION_TO_MIME: dict[str, MediaType] = {

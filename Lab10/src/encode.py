@@ -68,6 +68,18 @@ def encode_file(file_path: str | Path) -> DataURI:
         )
     mt = EXTENSION_TO_MIME[ext]
 
+    # Fast rejection: check the declared file size before reading into memory.
+    # This avoids allocating a multi-GiB buffer only to discard it.
+    # stat() raises OSError for missing/unreadable paths; that propagates
+    # unchanged as a filesystem error, consistent with the contract.
+    # The post-read check below remains authoritative: if the file grows
+    # between stat() and read_bytes() the size limit is still enforced.
+    file_stat = path.stat()
+    if file_stat.st_size > MAX_MEDIA_BYTES:
+        raise DataURIError(
+            f"File is {file_stat.st_size} bytes; maximum is {MAX_MEDIA_BYTES}"
+        )
+
     # Read the file in binary mode; let any OSError propagate unmodified.
     data = path.read_bytes()
 
