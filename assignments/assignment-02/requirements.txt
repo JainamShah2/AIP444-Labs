@@ -1,0 +1,10 @@
+openai
+pydantic
+# rapidocr-onnxruntime requires Python <3.13; use Python 3.12.
+pymupdf
+rapidocr-onnxruntime
+python-dotenv
+tavily-python
+click
+jinja2
+rich

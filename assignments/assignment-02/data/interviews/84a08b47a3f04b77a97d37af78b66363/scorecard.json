@@ -1,0 +1,189 @@
+{
+  "session_id": "84a08b47a3f04b77a97d37af78b66363",
+  "target_slug": "indeed9",
+  "target_role": "Oracle PL/SQL Developer",
+  "company": "Strategic Resources International Inc",
+  "session_date": "2026-12-12",
+  "stages": [
+    "resume_deep_dive",
+    "technical",
+    "behavioral"
+  ],
+  "exchanges": [
+    {
+      "qid": "q001",
+      "stage": "resume_deep_dive",
+      "main_question": "Describe the legacy REST inventory endpoint migration at Northstar Commerce Inc. — what the legacy system looked like, what decisions you made in redesigning the endpoints with PostgreSQL and Redis, and how you measured the 42% response time improvement.",
+      "followups": [
+        "Can you try to recall some specific aspects of the legacy system that you found challenging?"
+      ],
+      "answers": [
+        "I'm not sure about that that job was a long time ago I would have to take some time to look back on it",
+        "Their system was very complicated as it was built a long time ago and had alot of legacy code so the most challening part for me was looking through and reading all of that in order to fully understand how their system works "
+      ],
+      "scores": {
+        "specificity": 1,
+        "structure": 1,
+        "technical_accuracy": null,
+        "relevance": 3,
+        "evidence": 1
+      },
+      "verbatim_quote": "I'm not sure about that that job was a long time ago I would have to take some time to look back on it",
+      "quote_valid": true,
+      "improvement_suggestion": "Provide a structured response regarding the legacy REST endpoint migration, identifying specific challenges encountered and summarizing decisions made during the process."
+    },
+    {
+      "qid": "q002",
+      "stage": "resume_deep_dive",
+      "main_question": "Walk through the SQL refactoring project at Maple Leaf Digital — what queries were slow, how you diagnosed the bottlenecks, what composite indexes you introduced, and how you validated the improvement from 14 seconds to under 2 seconds.",
+      "followups": [
+        "What specific metrics did you use to measure the performance improvement after implementing those changes?"
+      ],
+      "answers": [
+        "In their search queries they would pull all of the data first then filter it so instead I changed it to filter first before the data was pulled and save alot of time that way",
+        "The response time was 50% faster"
+      ],
+      "scores": {
+        "specificity": 3,
+        "structure": 3,
+        "technical_accuracy": null,
+        "relevance": 4,
+        "evidence": 2
+      },
+      "verbatim_quote": "In their search queries they would pull all of the data first then filter it so instead I changed it to filter first before the data was pulled and save alot of time that way",
+      "quote_valid": true,
+      "improvement_suggestion": "Add specific metrics or data points to clearly illustrate the performance improvement beyond just stating it was '50% faster'."
+    },
+    {
+      "qid": "q003",
+      "stage": "technical",
+      "main_question": "Have you worked with Azure services or Azure DevOps pipelines? Can you walk us through a deployment or integration you built on Azure?",
+      "followups": [],
+      "answers": [
+        "I have not"
+      ],
+      "scores": {
+        "specificity": 1,
+        "structure": 1,
+        "technical_accuracy": null,
+        "relevance": 2,
+        "evidence": 1
+      },
+      "verbatim_quote": "I have not",
+      "quote_valid": true,
+      "improvement_suggestion": "Consider gaining experience with Azure or familiarizing yourself with its services in order to confidently answer related questions in future interviews."
+    },
+    {
+      "qid": "q004",
+      "stage": "technical",
+      "main_question": "Can you describe your experience with NoSQL databases such as MongoDB or DynamoDB? When would you choose a NoSQL store over a relational database?",
+      "followups": [
+        "Can you provide an example of a situation where you might implement NoSQL for a specific project?"
+      ],
+      "answers": [
+        "For most project I would choose a relational database but would choose a noSQL database for specifically when the workload demands massive horizontal scale",
+        "One of my clients was a e-commerce vendor with a diverse prodoct catalog simmilar to amazong so noSQL would be best in that situation"
+      ],
+      "scores": {
+        "specificity": 3,
+        "structure": 3,
+        "technical_accuracy": null,
+        "relevance": 4,
+        "evidence": 2
+      },
+      "verbatim_quote": "For most project I would choose a relational database but would choose a noSQL database for specifically when the workload demands massive horizontal scale",
+      "quote_valid": true,
+      "improvement_suggestion": "Clarify the rationale behind choosing NoSQL over relational databases with specific examples or use cases."
+    },
+    {
+      "qid": "q005",
+      "stage": "technical",
+      "main_question": "Have you designed or worked within a microservices architecture? How do you handle inter-service communication and fault tolerance?",
+      "followups": [],
+      "answers": [
+        " would default to asynchronous, event-driven communication for most backend workflows to keep services decoupled, and reserve synchronous calls strictly for real-time user-facing requests that need an immediate answer."
+      ],
+      "scores": {
+        "specificity": 3,
+        "structure": 3,
+        "technical_accuracy": null,
+        "relevance": 4,
+        "evidence": 2
+      },
+      "verbatim_quote": " would default to asynchronous, event-driven communication for most backend workflows to keep services decoupled, and reserve synchronous calls strictly for real-time user-facing requests that need an immediate answer.",
+      "quote_valid": true,
+      "improvement_suggestion": "Refine the answer to eliminate grammar issues and enhance clarity for better communication."
+    },
+    {
+      "qid": "q006",
+      "stage": "behavioral",
+      "main_question": "Describe a specific instance of working with QA and product managers at Northstar Commerce Inc. — how decisions were made across roles, how you handled competing priorities, and what the outcome was.",
+      "followups": [
+        "Can you give an example of a specific edge case that was discussed in one of those meetings that significantly impacted the project's outcome?"
+      ],
+      "answers": [
+        "ringing QA and Product into technical planning before code is written so edge cases and acceptance criteria are agreed upon upfront rather than discovered right before launch.",
+        "I  Wanted to keep the checkout flow fast and frictionless, avoiding long \"cart reservation\" timers that could hurt conversion rates if shoppers abandoned their carts."
+      ],
+      "scores": {
+        "specificity": 3,
+        "structure": 3,
+        "technical_accuracy": null,
+        "relevance": 4,
+        "evidence": 2
+      },
+      "verbatim_quote": "ringing QA and Product into technical planning before code is written so edge cases and acceptance criteria are agreed upon upfront rather than discovered right before launch.",
+      "quote_valid": true,
+      "improvement_suggestion": "Include specific examples of edge cases discussed and their impact on project outcomes to strengthen the narrative."
+    },
+    {
+      "qid": "q007",
+      "stage": "behavioral",
+      "main_question": "Can you describe what mentoring the two co-op students at Maple Leaf Digital involved — what their onboarding looked like, what you taught or guided them through, and how you structured the support you provided?",
+      "followups": [],
+      "answers": [
+        "he goal in week one is to eliminate setup friction and help co-ops ship a small win immediately so they feel confident:"
+      ],
+      "scores": {
+        "specificity": 2,
+        "structure": 2,
+        "technical_accuracy": null,
+        "relevance": 3,
+        "evidence": 1
+      },
+      "verbatim_quote": "he goal in week one is to eliminate setup friction and help co-ops ship a small win immediately so they feel confident:",
+      "quote_valid": true,
+      "improvement_suggestion": "Expand on the mentoring process to include specific actions taken and any improvements observed from the mentoring."
+    }
+  ],
+  "average_scores": {
+    "specificity": 2.2857142857142856,
+    "structure": 2.2857142857142856,
+    "technical_accuracy": null,
+    "relevance": 3.4285714285714284,
+    "evidence": 1.5714285714285714
+  },
+  "top_strength": "Demonstrated technical understanding in SQL optimization and API performance improvements.",
+  "top_weakness": "Lack of specific examples and clarity in conveying experiences, particularly in earlier exchanges.",
+  "practice_items": [
+    {
+      "title": "Practice Reflecting on Past Experiences",
+      "action": "Take time to review past projects and experiences, focusing on specific challenges faced, decisions made, and outcomes. Prepare to articulate these details clearly in an interview setting.",
+      "probe_reference": null
+    },
+    {
+      "title": "Enhance Clarity and Specificity in Responses",
+      "action": "Structure answers using the STAR (Situation, Task, Action, Result) method to improve clarity and comprehensiveness in future interviews.",
+      "probe_reference": null
+    },
+    {
+      "title": "Develop Stories Around Metrics and Outcomes",
+      "action": "Prepare stories around key projects focusing on metrics that demonstrate success (e.g., percentage improvements, time reductions) and practice presenting them succinctly.",
+      "probe_reference": null
+    }
+  ],
+  "interview_cost_usd": 0.0084243,
+  "grading_cost_usd": 0.0022623,
+  "session_cost_usd": 0.0106866,
+  "session_cost_source": "openrouter"
+}

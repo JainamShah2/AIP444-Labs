@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview report - Oracle PL/SQL Developer</title>
+  <style>
+    :root { color-scheme: light; --ink: #172033; --muted: #596579; --line: #dce2ea; --accent: #244b83; --good: #176b44; --bad: #a42a2a; }
+    body { margin: 0; background: #f3f5f8; color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+    main { max-width: 1000px; margin: 32px auto; padding: 0 20px 48px; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { margin-bottom: 4px; }
+    h2 { margin-top: 0; }
+    .subtitle, .muted { color: var(--muted); }
+    .card { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin: 18px 0; box-shadow: 0 2px 8px #1720330b; }
+    .summary-grid, .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .metric { background: #f7f9fc; border-radius: 8px; padding: 12px; }
+    .metric strong { display: block; font-size: 1.15rem; }
+    .stages { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .stage, .badge { border-radius: 999px; padding: 3px 10px; font-size: .85rem; font-weight: 650; }
+    .stage { background: #e9eff8; color: var(--accent); }
+    .badge.valid { background: #e1f4e9; color: var(--good); }
+    .badge.invalid { background: #fde7e7; color: var(--bad); }
+    .question { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
+    .question:first-of-type { border-top: 0; padding-top: 0; }
+    .label { color: var(--muted); font-size: .9rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .answer, blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
+    blockquote { margin: 8px 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: #f7f9fc; }
+    ul { padding-left: 22px; }
+    @media print { body { background: white; } main { margin: 0 auto; } .card { box-shadow: none; break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="label">Interview practice report</p>
+    <h1>Oracle PL/SQL Developer</h1>
+    <p class="subtitle">
+Strategic Resources International Inc ·       2026-12-12 · Session 84a08b47a3f04b77a97d37af78b66363
+    </p>
+  </header>
+
+  <section class="card">
+    <h2>Session summary</h2>
+    <div class="summary-grid">
+      <div class="metric"><span class="muted">Target role</span><strong>Oracle PL/SQL Developer</strong></div>
+      <div class="metric"><span class="muted">Company</span><strong>Strategic Resources International Inc</strong></div>
+      <div class="metric"><span class="muted">Date</span><strong>2026-12-12</strong></div>
+      <div class="metric">
+        <span class="muted">Total session cost</span>
+        <strong>$0.010687</strong>
+      </div>
+    </div>
+    <h3>Average score by dimension</h3>
+    <div class="score-grid">
+      <div class="metric"><span class="muted">Specificity</span><strong>2.29 / 5</strong></div>
+      <div class="metric"><span class="muted">Structure</span><strong>2.29 / 5</strong></div>
+      <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+      <div class="metric"><span class="muted">Relevance</span><strong>3.43 / 5</strong></div>
+      <div class="metric"><span class="muted">Evidence</span><strong>1.57 / 5</strong></div>
+    </div>
+    <div class="stages">
+<span class="stage">Resume Deep Dive</span><span class="stage">Technical</span><span class="stage">Behavioral</span>    </div>
+  </section>
+
+  <section class="card">
+    <h2>Question review</h2>
+    <article class="question">
+      <p class="label">Resume Deep Dive · q001</p>
+      <h3>Describe the legacy REST inventory endpoint migration at Northstar Commerce Inc. — what the legacy system looked like, what decisions you made in redesigning the endpoints with PostgreSQL and Redis, and how you measured the 42% response time improvement.</h3>
+      <p class="label">Follow-ups</p>
+      <ul><li>Can you try to recall some specific aspects of the legacy system that you found challenging?</li></ul>
+      <p class="label">Candidate answers</p>
+<p class="answer">I&#39;m not sure about that that job was a long time ago I would have to take some time to look back on it</p><p class="answer">Their system was very complicated as it was built a long time ago and had alot of legacy code so the most challening part for me was looking through and reading all of that in order to fully understand how their system works </p>      <div class="score-grid">
+        <div class="metric"><span class="muted">Specificity</span><strong>1 / 5</strong></div>
+        <div class="metric"><span class="muted">Structure</span><strong>1 / 5</strong></div>
+        <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+        <div class="metric"><span class="muted">Relevance</span><strong>3 / 5</strong></div>
+        <div class="metric"><span class="muted">Evidence</span><strong>1 / 5</strong></div>
+      </div>
+      <p class="label">Evidence quote
+<span class="badge valid">Valid</span>
+      </p>
+<blockquote>I&#39;m not sure about that that job was a long time ago I would have to take some time to look back on it</blockquote>      <p class="label">Improvement suggestion</p>
+      <p>Provide a structured response regarding the legacy REST endpoint migration, identifying specific challenges encountered and summarizing decisions made during the process.</p>
+    </article>
+    <article class="question">
+      <p class="label">Resume Deep Dive · q002</p>
+      <h3>Walk through the SQL refactoring project at Maple Leaf Digital — what queries were slow, how you diagnosed the bottlenecks, what composite indexes you introduced, and how you validated the improvement from 14 seconds to under 2 seconds.</h3>
+      <p class="label">Follow-ups</p>
+      <ul><li>What specific metrics did you use to measure the performance improvement after implementing those changes?</li></ul>
+      <p class="label">Candidate answers</p>
+<p class="answer">In their search queries they would pull all of the data first then filter it so instead I changed it to filter first before the data was pulled and save alot of time that way</p><p class="answer">The response time was 50% faster</p>      <div class="score-grid">
+        <div class="metric"><span class="muted">Specificity</span><strong>3 / 5</strong></div>
+        <div class="metric"><span class="muted">Structure</span><strong>3 / 5</strong></div>
+        <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+        <div class="metric"><span class="muted">Relevance</span><strong>4 / 5</strong></div>
+        <div class="metric"><span class="muted">Evidence</span><strong>2 / 5</strong></div>
+      </div>
+      <p class="label">Evidence quote
+<span class="badge valid">Valid</span>
+      </p>
+<blockquote>In their search queries they would pull all of the data first then filter it so instead I changed it to filter first before the data was pulled and save alot of time that way</blockquote>      <p class="label">Improvement suggestion</p>
+      <p>Add specific metrics or data points to clearly illustrate the performance improvement beyond just stating it was &#39;50% faster&#39;.</p>
+    </article>
+    <article class="question">
+      <p class="label">Technical · q003</p>
+      <h3>Have you worked with Azure services or Azure DevOps pipelines? Can you walk us through a deployment or integration you built on Azure?</h3>
+      <p class="label">Candidate answers</p>
+<p class="answer">I have not</p>      <div class="score-grid">
+        <div class="metric"><span class="muted">Specificity</span><strong>1 / 5</strong></div>
+        <div class="metric"><span class="muted">Structure</span><strong>1 / 5</strong></div>
+        <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+        <div class="metric"><span class="muted">Relevance</span><strong>2 / 5</strong></div>
+        <div class="metric"><span class="muted">Evidence</span><strong>1 / 5</strong></div>
+      </div>
+      <p class="label">Evidence quote
+<span class="badge valid">Valid</span>
+      </p>
+<blockquote>I have not</blockquote>      <p class="label">Improvement suggestion</p>
+      <p>Consider gaining experience with Azure or familiarizing yourself with its services in order to confidently answer related questions in future interviews.</p>
+    </article>
+    <article class="question">
+      <p class="label">Technical · q004</p>
+      <h3>Can you describe your experience with NoSQL databases such as MongoDB or DynamoDB? When would you choose a NoSQL store over a relational database?</h3>
+      <p class="label">Follow-ups</p>
+      <ul><li>Can you provide an example of a situation where you might implement NoSQL for a specific project?</li></ul>
+      <p class="label">Candidate answers</p>
+<p class="answer">For most project I would choose a relational database but would choose a noSQL database for specifically when the workload demands massive horizontal scale</p><p class="answer">One of my clients was a e-commerce vendor with a diverse prodoct catalog simmilar to amazong so noSQL would be best in that situation</p>      <div class="score-grid">
+        <div class="metric"><span class="muted">Specificity</span><strong>3 / 5</strong></div>
+        <div class="metric"><span class="muted">Structure</span><strong>3 / 5</strong></div>
+        <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+        <div class="metric"><span class="muted">Relevance</span><strong>4 / 5</strong></div>
+        <div class="metric"><span class="muted">Evidence</span><strong>2 / 5</strong></div>
+      </div>
+      <p class="label">Evidence quote
+<span class="badge valid">Valid</span>
+      </p>
+<blockquote>For most project I would choose a relational database but would choose a noSQL database for specifically when the workload demands massive horizontal scale</blockquote>      <p class="label">Improvement suggestion</p>
+      <p>Clarify the rationale behind choosing NoSQL over relational databases with specific examples or use cases.</p>
+    </article>
+    <article class="question">
+      <p class="label">Technical · q005</p>
+      <h3>Have you designed or worked within a microservices architecture? How do you handle inter-service communication and fault tolerance?</h3>
+      <p class="label">Candidate answers</p>
+<p class="answer"> would default to asynchronous, event-driven communication for most backend workflows to keep services decoupled, and reserve synchronous calls strictly for real-time user-facing requests that need an immediate answer.</p>      <div class="score-grid">
+        <div class="metric"><span class="muted">Specificity</span><strong>3 / 5</strong></div>
+        <div class="metric"><span class="muted">Structure</span><strong>3 / 5</strong></div>
+        <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+        <div class="metric"><span class="muted">Relevance</span><strong>4 / 5</strong></div>
+        <div class="metric"><span class="muted">Evidence</span><strong>2 / 5</strong></div>
+      </div>
+      <p class="label">Evidence quote
+<span class="badge valid">Valid</span>
+      </p>
+<blockquote> would default to asynchronous, event-driven communication for most backend workflows to keep services decoupled, and reserve synchronous calls strictly for real-time user-facing requests that need an immediate answer.</blockquote>      <p class="label">Improvement suggestion</p>
+      <p>Refine the answer to eliminate grammar issues and enhance clarity for better communication.</p>
+    </article>
+    <article class="question">
+      <p class="label">Behavioral · q006</p>
+      <h3>Describe a specific instance of working with QA and product managers at Northstar Commerce Inc. — how decisions were made across roles, how you handled competing priorities, and what the outcome was.</h3>
+      <p class="label">Follow-ups</p>
+      <ul><li>Can you give an example of a specific edge case that was discussed in one of those meetings that significantly impacted the project&#39;s outcome?</li></ul>
+      <p class="label">Candidate answers</p>
+<p class="answer">ringing QA and Product into technical planning before code is written so edge cases and acceptance criteria are agreed upon upfront rather than discovered right before launch.</p><p class="answer">I  Wanted to keep the checkout flow fast and frictionless, avoiding long &#34;cart reservation&#34; timers that could hurt conversion rates if shoppers abandoned their carts.</p>      <div class="score-grid">
+        <div class="metric"><span class="muted">Specificity</span><strong>3 / 5</strong></div>
+        <div class="metric"><span class="muted">Structure</span><strong>3 / 5</strong></div>
+        <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+        <div class="metric"><span class="muted">Relevance</span><strong>4 / 5</strong></div>
+        <div class="metric"><span class="muted">Evidence</span><strong>2 / 5</strong></div>
+      </div>
+      <p class="label">Evidence quote
+<span class="badge valid">Valid</span>
+      </p>
+<blockquote>ringing QA and Product into technical planning before code is written so edge cases and acceptance criteria are agreed upon upfront rather than discovered right before launch.</blockquote>      <p class="label">Improvement suggestion</p>
+      <p>Include specific examples of edge cases discussed and their impact on project outcomes to strengthen the narrative.</p>
+    </article>
+    <article class="question">
+      <p class="label">Behavioral · q007</p>
+      <h3>Can you describe what mentoring the two co-op students at Maple Leaf Digital involved — what their onboarding looked like, what you taught or guided them through, and how you structured the support you provided?</h3>
+      <p class="label">Candidate answers</p>
+<p class="answer">he goal in week one is to eliminate setup friction and help co-ops ship a small win immediately so they feel confident:</p>      <div class="score-grid">
+        <div class="metric"><span class="muted">Specificity</span><strong>2 / 5</strong></div>
+        <div class="metric"><span class="muted">Structure</span><strong>2 / 5</strong></div>
+        <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+        <div class="metric"><span class="muted">Relevance</span><strong>3 / 5</strong></div>
+        <div class="metric"><span class="muted">Evidence</span><strong>1 / 5</strong></div>
+      </div>
+      <p class="label">Evidence quote
+<span class="badge valid">Valid</span>
+      </p>
+<blockquote>he goal in week one is to eliminate setup friction and help co-ops ship a small win immediately so they feel confident:</blockquote>      <p class="label">Improvement suggestion</p>
+      <p>Expand on the mentoring process to include specific actions taken and any improvements observed from the mentoring.</p>
+    </article>
+  </section>
+
+  <section class="card">
+    <h2>What to practice</h2>
+    <h3>Top strength</h3>
+    <p>Demonstrated technical understanding in SQL optimization and API performance improvements.</p>
+    <h3>Top weakness</h3>
+    <p>Lack of specific examples and clarity in conveying experiences, particularly in earlier exchanges.</p>
+    <h3>Practice items</h3>
+    <ul>
+      <li><strong>Practice Reflecting on Past Experiences</strong> — Take time to review past projects and experiences, focusing on specific challenges faced, decisions made, and outcomes. Prepare to articulate these details clearly in an interview setting.
+      </li>
+      <li><strong>Enhance Clarity and Specificity in Responses</strong> — Structure answers using the STAR (Situation, Task, Action, Result) method to improve clarity and comprehensiveness in future interviews.
+      </li>
+      <li><strong>Develop Stories Around Metrics and Outcomes</strong> — Prepare stories around key projects focusing on metrics that demonstrate success (e.g., percentage improvements, time reductions) and practice presenting them succinctly.
+      </li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "source_filename": "indeed5.pdf",
+  "content_sha256": "4a59148d80c837efb0be163423ada134f40bf98c0ef5b5b4a7866918755f5639",
+  "extraction_version": 3,
+  "posting": {
+    "job_title": "IT - Intermediate Developer",
+    "company": "Canada Cartage",
+    "location": "Mississauga, ON L5T 2T2",
+    "remote_status": "hybrid",
+    "required_skills": [
+      "C# /.NET",
+      "SQL Server",
+      "Biztalk",
+      "Microsoft Azure",
+      "building APIs",
+      "system integrations",
+      "integration patterns",
+      "data pipelines"
+    ],
+    "preferred_skills": [
+      "React",
+      "Angular"
+    ],
+    "experience_level": "2-3 years",
+    "education_requirements": [
+      "Bachelor's degree in a related field"
+    ],
+    "salary_range": null,
+    "key_responsibilities": [
+      "Build and support vendor & customer integrations (APIs, EDI, flat files)",
+      "Help migrate legacy integrations away from Microsoft BizTalk Server to modern solutions",
+      "Design and build internal & customer-facing web applications",
+      "Contribute to Azure migration and microservices architecture",
+      "Support M&A onboarding (system + data integration)",
+      "Contribute to data warehouse and KPI dashboards (Snowflake, Microsoft Power BI)"
+    ],
+    "interview_signals": {
+      "explicit_process": [],
+      "technical_assessments": [],
+      "competency_values_language": []
+    }
+  }
+}

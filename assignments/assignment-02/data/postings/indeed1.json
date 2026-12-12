@@ -1,0 +1,39 @@
+{
+  "source_filename": "indeed1.pdf",
+  "content_sha256": "da18110e4a88f7521a491f87f9e331dac007fe64700a42543186dd93dc5a4808",
+  "extraction_version": 3,
+  "posting": {
+    "job_title": "PL/SQL Developer",
+    "company": "CMiC",
+    "location": "Toronto, ON",
+    "remote_status": "hybrid",
+    "required_skills": [
+      "PL/SQL",
+      "Oracle database development",
+      "REST API development",
+      "Java programming",
+      "Agile/Scrum"
+    ],
+    "preferred_skills": [
+      "IntellijJ",
+      "Oracle JDeveloper",
+      "CI/CD pipelines",
+      "Database design principles",
+      "Secure coding practices"
+    ],
+    "experience_level": "Intermediate to Senior level",
+    "education_requirements": [],
+    "salary_range": {
+      "minimum": 70000.0,
+      "maximum": 115000.0,
+      "currency": "CAD",
+      "pay_period": "year"
+    },
+    "key_responsibilities": [],
+    "interview_signals": {
+      "explicit_process": [],
+      "technical_assessments": [],
+      "competency_values_language": []
+    }
+  }
+}

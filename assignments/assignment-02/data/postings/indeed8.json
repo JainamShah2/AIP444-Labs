@@ -1,0 +1,59 @@
+{
+  "source_filename": "indeed8.pdf",
+  "content_sha256": "c1a447fd7bca27de0c4371744306e7468f0c0c55914739b6c4f260ed62805bbb",
+  "extraction_version": 3,
+  "posting": {
+    "job_title": "Staff Full Stack Developer",
+    "company": "Intuit",
+    "location": "Toronto, ON M5R 3V5",
+    "remote_status": "hybrid",
+    "required_skills": [
+      "JavaScript/TypeScript",
+      "Java",
+      "Al powered development tools",
+      "scalable application code",
+      "accessibility",
+      "internationalization",
+      "instrumentation",
+      "cross-browser",
+      "cross-platform",
+      "application design",
+      "testing experience",
+      "test automation",
+      "Relational Database Design",
+      "Ci/CD pipelines",
+      "microservices",
+      "container technologies",
+      "Kubernetes",
+      "Databases design",
+      "analytics",
+      "cloud computing",
+      "Al integration"
+    ],
+    "preferred_skills": [],
+    "experience_level": "7+ years",
+    "education_requirements": [
+      "BS/MS in Computer Science or related area or equivalent experience"
+    ],
+    "salary_range": {
+      "minimum": 164500.0,
+      "maximum": 222500.0,
+      "currency": "USD",
+      "pay_period": "year"
+    },
+    "key_responsibilities": [
+      "Architect and develop scalable applications or systems",
+      "Drive the design and implementation of durable and software solutions to solve critical customer problems",
+      "Provide recommendations and best practices for application development",
+      "Provide/inspire innovations that fuel the growth of Intuit",
+      "Partner and work with global teams across time zones",
+      "Coach and mentor junior engineers on best practices of software engineering",
+      "Launch Al integrations in production and evaluate their impact on software performance"
+    ],
+    "interview_signals": {
+      "explicit_process": [],
+      "technical_assessments": [],
+      "competency_values_language": []
+    }
+  }
+}

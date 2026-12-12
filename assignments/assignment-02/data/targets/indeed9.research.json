@@ -1,0 +1,91 @@
+{
+  "status": "complete",
+  "findings": [
+    {
+      "topic": "Company business",
+      "summary": "Strategic Resources International Inc provides IT services and consulting, focusing mainly on digital transformation, security, and cloud solutions. The company operates primarily as a B2B service provider and was founded in 1998.",
+      "sources": [
+        {
+          "url": "https://tavily.com/knowledge/company/5pkOGkWorK5e",
+          "publisher": "Tavily",
+          "source_type": "Third-party source",
+          "published_date": ""
+        },
+        {
+          "url": "https://system.privco.com/company/strategic-resources-international",
+          "publisher": "PrivCo",
+          "source_type": "Third-party source",
+          "published_date": ""
+        },
+        {
+          "url": "https://martini.ai/pages/research/Strategic%20Resources%20International%20Inc-4ee47b5c0fe99f2c6f13f915018d0141",
+          "publisher": "martini.ai",
+          "source_type": "Third-party source",
+          "published_date": ""
+        }
+      ],
+      "uncertainty": "Ownership of company holds with Peraton since 2018."
+    },
+    {
+      "topic": "Company culture",
+      "summary": "The company generally has a positive work environment as reflected in employee reviews, highlighting good compensation, work-life balance, and an emphasis on learning new skills. Employee satisfaction ratings suggest that 88% would recommend working there.",
+      "sources": [
+        {
+          "url": "https://www.glassdoor.com/Reviews/Strategic-Resources-International-Reviews-E1165860.htm",
+          "publisher": "Glassdoor",
+          "source_type": "Third-party source",
+          "published_date": ""
+        },
+        {
+          "url": "https://www.indeed.com/cmp/Strategic-Resources-Inc-1/reviews?fcountry=ALL&ftext=customer+service",
+          "publisher": "Indeed",
+          "source_type": "Third-party source",
+          "published_date": ""
+        }
+      ],
+      "uncertainty": "Reviews based on employee experiences hence subject to individual perceptions."
+    },
+    {
+      "topic": "Interview process",
+      "summary": "The interview process at Strategic Resources International Inc for software engineering roles typically includes three rounds: a behavioral screen, a technical panel, and a database design discussion, usually concluding with an offer for suitable candidates.",
+      "sources": [
+        {
+          "url": "https://www.interviewquery.com/guides/strategic-resources-international-inc-software-engineer",
+          "publisher": "Interview Query",
+          "source_type": "Third-party source",
+          "published_date": ""
+        },
+        {
+          "url": "https://www.glassdoor.com/Overview/Working-at-Strategic-Resources-International-EI_IE1165860.11,44.htm",
+          "publisher": "Glassdoor",
+          "source_type": "Third-party source",
+          "published_date": ""
+        }
+      ],
+      "uncertainty": "There is variability in candidate experiences; details are subject to individual reports."
+    }
+  ],
+  "source_urls": [
+    "https://tavily.com/knowledge/company/5pkOGkWorK5e",
+    "https://system.privco.com/company/strategic-resources-international",
+    "https://uk.finance.yahoo.com/quote/SRSN/profile",
+    "https://www.inc.com/profile/strategic-resources-international",
+    "https://martini.ai/pages/research/Strategic%20Resources%20International%20Inc-4ee47b5c0fe99f2c6f13f915018d0141",
+    "https://strategic-res.com/news",
+    "https://www.cnbc.com/quotes/SRSN",
+    "https://sri-hq.com",
+    "https://simplywall.st/stocks/us/retail/otc-srsn/strategic-resources-international",
+    "https://www.thelayoff.com/strategic-resources-international",
+    "https://www.glassdoor.com/Reviews/Strategic-Resources-International-Reviews-E1165860.htm",
+    "https://www.sriusa.com/demo/sriusa/about-us",
+    "https://www.strategicresourcesinc.com",
+    "https://www.indeed.com/cmp/Strategic-Resources-Inc-1/reviews?fcountry=ALL&ftext=customer+service",
+    "https://www.indeed.com/cmp/Strategic-Resources,-Inc.",
+    "https://www.interviewquery.com/guides/strategic-resources-international-inc-software-engineer",
+    "https://www.linkedin.com/company/strategic-career-resources-int%27l-ltd",
+    "https://strategicresources.com/about",
+    "https://www.interviewquery.com/interview-guides/strategic-resources-international-inc",
+    "https://www.glassdoor.com/Overview/Working-at-Strategic-Resources-International-EI_IE1165860.11,44.htm"
+  ],
+  "message": null
+}

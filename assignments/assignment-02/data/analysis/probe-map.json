@@ -1,0 +1,54 @@
+{
+  "strengths": [],
+  "probes": [
+    {
+      "topic": "RESTful APIs experience",
+      "category": "Missing skill",
+      "likely_interview_question": "Can you share your experience building and maintaining RESTful APIs?",
+      "resume_evidence": [
+        "Led the migration of legacy REST inventory endpoints to a PostgreSQL-backed service with Redis caching, reducing average API response time by 42%.",
+        "Documented REST API contracts"
+      ],
+      "market_evidence": [
+        "Build and maintain RESTful APIs and integrations between applications and healthcare systems"
+      ],
+      "preparation_strategy": "Consider creating a small RESTful API project that includes CRUD operations and document the API contracts.",
+      "triage_level": "Needs work first"
+    },
+    {
+      "topic": "CI/CD experience",
+      "category": "Missing skill",
+      "likely_interview_question": "What experience do you have with CI/CD practices and tools?",
+      "resume_evidence": [],
+      "market_evidence": [
+        "CI/CD",
+        "Collaborated with QA and product managers to add automated integration tests in GitHub Actions"
+      ],
+      "preparation_strategy": "Explore CI/CD tools like Jenkins or CircleCI and set up a simple project that incorporates these practices.",
+      "triage_level": "Needs work first"
+    },
+    {
+      "topic": "Agile methodologies experience",
+      "category": "Unsupported skill",
+      "likely_interview_question": "How have you contributed to Agile methodologies in your past projects?",
+      "resume_evidence": [],
+      "market_evidence": [
+        "Collaborate with cross-functional teams and participate in Agile ceremonies"
+      ],
+      "preparation_strategy": "Learn about Agile methodologies and reflect on how Agile principles were incorporated during your projects, and be prepared to discuss specific examples.",
+      "triage_level": "Needs work first"
+    },
+    {
+      "topic": "Microservices architecture knowledge",
+      "category": "Missing skill",
+      "likely_interview_question": "Can you explain the principles of microservices architecture?",
+      "resume_evidence": [],
+      "market_evidence": [
+        "microservices"
+      ],
+      "preparation_strategy": "Research microservices architecture, including its advantages and challenges, and consider how microservices could be applied in a project you are familiar with.",
+      "triage_level": "Needs work first"
+    }
+  ],
+  "unique_value": []
+}

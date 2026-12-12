@@ -1,0 +1,49 @@
+{
+  "source_filename": "indeed6.pdf",
+  "content_sha256": "35d716153309bf298a6dfae9ebfb18807bf651a84ff54720bc2279794a969335",
+  "extraction_version": 3,
+  "posting": {
+    "job_title": "Associate Software Engineer",
+    "company": "TDBank",
+    "location": "Toronto, ON",
+    "remote_status": null,
+    "required_skills": [
+      "Python",
+      "React",
+      "Angular",
+      "REST APIs",
+      "Azure"
+    ],
+    "preferred_skills": [],
+    "experience_level": null,
+    "education_requirements": [
+      "Undergraduate degree",
+      "Postgraduate degree",
+      "Technical Certificate"
+    ],
+    "salary_range": {
+      "minimum": 59500.0,
+      "maximum": 84000.0,
+      "currency": "CAD",
+      "pay_period": "year"
+    },
+    "key_responsibilities": [
+      "Help build the next generation of AI-powered solutions across Procurement, Human Resources, and Legal technology platforms.",
+      "Participate in quality management reviews.",
+      "Provide code maintenance and support during testing cycles.",
+      "Provide technical expertise during Incident management and analyze incident reports.",
+      "Support the team by continuously enhancing knowledge and participating in knowledge transfer."
+    ],
+    "interview_signals": {
+      "explicit_process": [
+        "We'll reach out to candidates of interest to schedule an interview.",
+        "We do our best to communicate outcomes to all applicants by email or phone call."
+      ],
+      "technical_assessments": [],
+      "competency_values_language": [
+        "support a positive work environment that promotes service to the business, quality, innovation and teamwork",
+        "contribute to a fair, positive and equitable environment that supports a diverse workforce"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "source_filename": "indeed4.pdf",
+  "content_sha256": "18502660a26777b6e1088f2f70950dc44ccc81d1189462c544031181f9a8aefb",
+  "extraction_version": 3,
+  "posting": {
+    "job_title": "AI-Native Software Developer",
+    "company": "WeVend",
+    "location": "North York, ON",
+    "remote_status": "hybrid",
+    "required_skills": [
+      "Working project or tool built with Claude Code",
+      "Technical literacy to read code line by line",
+      "Testing mindset",
+      "Comfort with a terminal and Git"
+    ],
+    "preferred_skills": [
+      "Experience with Claude Code sub-agents",
+      "Experience with a cloud environment (AWS, Azure or GCP)",
+      "Exposure to payments or fintech concepts",
+      "Experience working in a PCI DSS-compliant environment"
+    ],
+    "experience_level": null,
+    "education_requirements": [
+      "Degree or diploma in Computer Engineering, Computer Science, Systems Design or a related technical field",
+      "Equivalent hands-on experience building with AI tools"
+    ],
+    "salary_range": {
+      "minimum": 80000.0,
+      "maximum": 110000.0,
+      "currency": "CAD",
+      "pay_period": "year"
+    },
+    "key_responsibilities": [
+      "Turn requirements into specs",
+      "Build, refactor and fix features",
+      "Maintain the agent's working environment",
+      "Deploy features on cloud infrastructure"
+    ],
+    "interview_signals": {
+      "explicit_process": [
+        "Initial meeting to discuss background and Claude Code work",
+        "60-minute practical session with enhancement task",
+        "Walk through decisions during the task"
+      ],
+      "technical_assessments": [
+        "Use Claude to scope it and Claude Code to build and test"
+      ],
+      "competency_values_language": [
+        "Technical literacy",
+        "Testing mindset"
+      ]
+    }
+  }
+}

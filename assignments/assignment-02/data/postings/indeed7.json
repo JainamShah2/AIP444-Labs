@@ -1,0 +1,55 @@
+{
+  "source_filename": "indeed7.pdf",
+  "content_sha256": "48b88c6f698df6be91d920020ec14c7ba869cff54dae5be1f4d89dfc90f23cf4",
+  "extraction_version": 3,
+  "posting": {
+    "job_title": "Software Engineer II",
+    "company": "TD Bank",
+    "location": "Toronto, ON",
+    "remote_status": null,
+    "required_skills": [
+      "5-7 years of professional software development experience",
+      "advanced Java skills with Spring Boot API and Spring MVC",
+      "Strong SQL and data-access skills with relational databases such as SQL Server, DB2, Oracle, PostgreSQL, or MySQL",
+      "Git-based development experience",
+      "automated build and deployment experience"
+    ],
+    "preferred_skills": [
+      "experience with event-driven architecture",
+      "knowledge of domain-driven design",
+      "experience in financial services",
+      "experience evaluating agent responses"
+    ],
+    "experience_level": null,
+    "education_requirements": [
+      "Undergraduate or postgraduate degree in computer science, software engineering, or a related field"
+    ],
+    "salary_range": {
+      "minimum": 81600.0,
+      "maximum": 115200.0,
+      "currency": "CAD",
+      "pay_period": "year"
+    },
+    "key_responsibilities": [
+      "Translate business workflows into designs, estimates, and prototypes",
+      "Build and maintain AI agent wrappers and services using Python and Java",
+      "Build and improve CI/CD pipelines and deploy containerized services to the cloud",
+      "Partner with product, architecture, security, quality engineering, and DevOps",
+      "Mentor engineers, share reusable integration patterns, and evaluate tools and designs"
+    ],
+    "interview_signals": {
+      "explicit_process": [
+        "We'll reach out to candidates of interest to schedule an interview",
+        "We do our best to communicate outcomes to all applicants by email or phone call"
+      ],
+      "technical_assessments": [],
+      "competency_values_language": [
+        "Analytical thinking",
+        "attention to detail",
+        "risk awareness",
+        "ownership of delivery quality",
+        "clear written and verbal communication"
+      ]
+    }
+  }
+}

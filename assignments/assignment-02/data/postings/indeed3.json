@@ -1,0 +1,62 @@
+{
+  "source_filename": "indeed3.pdf",
+  "content_sha256": "9a60c77ddf1ca6f310ca4f114564f616de75bd121bdecc8453fd028088ed297f",
+  "extraction_version": 3,
+  "posting": {
+    "job_title": "Senior Software Engineer",
+    "company": "Soneil Spark",
+    "location": "Brampton, ON L6T 3T6",
+    "remote_status": "onsite",
+    "required_skills": [
+      "Backend development",
+      "RESTful API design and consumption",
+      "API security and versioning",
+      "AI coding platforms (Claude Code, Codex, Cursor)",
+      "Relational databases (schema design, query optimization)",
+      "NoSQL databases",
+      "Cloud environment (AWS or equivalent)",
+      "Containerization (Docker)",
+      "CI/CD pipelines (GitHub Actions, CircleCI or similar)",
+      "Rate limiting",
+      "Observability/monitoring",
+      "Frontend frameworks (React/Next.js or React Native)"
+    ],
+    "preferred_skills": [
+      "Go",
+      "IoT and device communication protocols",
+      "EV charging infrastructure (OCPP/OCPI)",
+      "Internal tooling, admin dashboards, or CMS-style platforms",
+      "Infrastructure-as-code"
+    ],
+    "experience_level": "Senior (7+ years)",
+    "education_requirements": [],
+    "salary_range": {
+      "minimum": 105000.0,
+      "maximum": 125000.0,
+      "currency": null,
+      "pay_period": "year"
+    },
+    "key_responsibilities": [
+      "Design, build, and maintain backend services and APIs powering the core platform",
+      "Own and evolve the data layer including schema design, query optimization, and data integrity",
+      "Architect systems for scale including concurrency, caching, queuing, and failure modes",
+      "Collaborate with frontend engineers to define clean API contracts and ensure smooth integration",
+      "Deploy, monitor, and maintain services in a cloud environment including CI/CD pipelines and infrastructure-as-code",
+      "Write clear technical documentation including specs, architecture decisions, and API docs",
+      "Contribute to technical decision-making around tooling, architecture, and process",
+      "Mentor other developers and act as a technical lead"
+    ],
+    "interview_signals": {
+      "explicit_process": [],
+      "technical_assessments": [],
+      "competency_values_language": [
+        "High-ownership role",
+        "Operate independently",
+        "Make sound architectural calls",
+        "Mentor other developers",
+        "Contribute to technical roadmaps",
+        "Comfortable moving across the stack when needed"
+      ]
+    }
+  }
+}

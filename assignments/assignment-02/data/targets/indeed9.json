@@ -1,0 +1,57 @@
+{
+  "job_title": "Oracle PL/SQL Developer",
+  "company": "Strategic Resources International Inc",
+  "location": "Montréal, QC",
+  "remote_status": "hybrid",
+  "required_skills": [
+    "Strong expertise in Oracle PL/SQL development",
+    "Stored Procedures",
+    "Packages",
+    "Functions",
+    "Triggers",
+    "Views",
+    "Performance Tuning and Query Optimization",
+    "Strong experience with DB2 UDB",
+    "Complex SQL query development",
+    "Data analysis and retrieval",
+    "Database performance tuning",
+    "Hands-on experience with Unix/Linux environments",
+    "Expertise in Shell Scripting (Bash, Korn Shell, etc.)",
+    "Experience with Python or Perl scripting for automation and data processing",
+    "Experience with scheduling tools such as Autosys, Control-M, or similar platforms",
+    "Good understanding of Object-Oriented Programming concepts",
+    "Strong analytical and problem-solving skills",
+    "Ability to gather business requirements and translate them into technical solutions",
+    "Excellent troubleshooting and debugging skills",
+    "Strong communication and documentation skills",
+    "Ability to manage multiple priorities and deliver high-quality solutions within deadlines"
+  ],
+  "preferred_skills": [
+    "Experience with Informatica ETL",
+    "Experience with Greenplum or other data warehouse platforms",
+    "Experience working in Banking, Financial Services, or Capital Markets environments",
+    "Knowledge of data integration and batch processing frameworks",
+    "Exposure to Agile/Scrum development methodologies"
+  ],
+  "experience_level": null,
+  "education_requirements": [],
+  "salary_range": {
+    "minimum": 60.0,
+    "maximum": 70.0,
+    "currency": "USD",
+    "pay_period": "month"
+  },
+  "key_responsibilities": [
+    "Design, develop, test, and maintain Oracle PL/SQL applications and database objects",
+    "Develop and optimize DB2 SQL queries, stored procedures, and data processing routines",
+    "Create and maintain Unix/Linux shell scripts for automation and batch processing",
+    "Perform performance tuning of SQL queries, PL/SQL code, and database processes",
+    "Collaborate with business analysts, developers, and stakeholders to understand requirements",
+    "Prepare technical design documents and implementation plans"
+  ],
+  "interview_signals": {
+    "explicit_process": [],
+    "technical_assessments": [],
+    "competency_values_language": []
+  }
+}

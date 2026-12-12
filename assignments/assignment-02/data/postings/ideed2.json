@@ -1,0 +1,60 @@
+{
+  "source_filename": "ideed2.pdf",
+  "content_sha256": "cff33eb65e3589bb4882b950cf439273fc60d3ff31181a25a0a3fa1b37949cb0",
+  "extraction_version": 3,
+  "posting": {
+    "job_title": "Intermediate Python Developers",
+    "company": "CorGTA",
+    "location": "Toronto, ON",
+    "remote_status": "hybrid",
+    "required_skills": [
+      "Bachelor's degree in Computer Science, Engineering, or equivalent practical experience",
+      "At least three years of hands-on full-stack development experience; approximately four to six years is the target for these roles",
+      "Strong production development experience with Python and frameworks such as Flask, FastAPI, or Django",
+      "Hands-on experience implementing and troubleshooting HL7 integrations",
+      "Experience developing front-end applications with React",
+      "Experience building RESTful APIs and working with SQL or NoSQL databases",
+      "Strong experience with Azure Functions, event-driven systems, and serverless solutions",
+      "Working knowledge of C#/.NET",
+      "Proficiency with Git and collaborative software development practices",
+      "Ability to investigate problems, learn unfamiliar systems, and complete tasks independently",
+      "Strong verbal and written communication skills, including the ability to explain technical concepts to non-technical stakeholders"
+    ],
+    "preferred_skills": [
+      "Experience in healthcare technology, particularly laboratory systems, clinical records, or electronic ordering",
+      "Familiarity with FHIR and healthcare data exchange",
+      "Experience processing and transforming JSON and XML",
+      "Experience with PostgreSQL and SQLAlchemy",
+      "Experience working in consulting or other client-facing delivery environments",
+      "Familiarity with Ontario Health/eHealth integrations"
+    ],
+    "experience_level": "Intermediate",
+    "education_requirements": [
+      "Bachelor's degree in Computer Science, Engineering, or equivalent practical experience"
+    ],
+    "salary_range": {
+      "minimum": 50.0,
+      "maximum": 60.0,
+      "currency": "CAD",
+      "pay_period": "hour"
+    },
+    "key_responsibilities": [
+      "Develop and maintain responsive web applications using React, HTML, and Tailwind CSS",
+      "Design and implement Python backend services using Flask or comparable frameworks",
+      "Build and maintain RESTful APIs and integrations between applications and healthcare systems",
+      "Develop and support HL7 integrations, including data mapping, validation, and troubleshooting",
+      "Design and maintain SQL and NoSQL database solutions",
+      "Build serverless and event-driven solutions using Azure Functions",
+      "Develop and maintain microservices and contribute to C#/.NET services where required",
+      "Work directly with clients and stakeholders to gather requirements, clarify expectations, and translate business needs into technical solutions",
+      "Participate in client discussions, demonstrations, and solution walkthroughs, communicating progress, risks, and outcomes clearly",
+      "Collaborate with cross-functional teams and participate in Agile ceremonies, including sprint planning, stand-ups, and retrospectives",
+      "Take ownership of assigned work, delivering quality outcomes within agreed timelines and budgets"
+    ],
+    "interview_signals": {
+      "explicit_process": [],
+      "technical_assessments": [],
+      "competency_values_language": []
+    }
+  }
+}

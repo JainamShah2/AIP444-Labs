@@ -1,0 +1,152 @@
+{
+  "total_postings": 8,
+  "common_skills": [
+    {
+      "skill": "Python",
+      "posting_count": 5,
+      "total_postings": 8
+    },
+    {
+      "skill": "RESTful APIs",
+      "posting_count": 5,
+      "total_postings": 8
+    },
+    {
+      "skill": "Java",
+      "posting_count": 3,
+      "total_postings": 8
+    },
+    {
+      "skill": "Azure",
+      "posting_count": 3,
+      "total_postings": 8
+    },
+    {
+      "skill": "SQL",
+      "posting_count": 4,
+      "total_postings": 8
+    },
+    {
+      "skill": "React",
+      "posting_count": 4,
+      "total_postings": 8
+    },
+    {
+      "skill": "C#/.NET",
+      "posting_count": 3,
+      "total_postings": 8
+    },
+    {
+      "skill": "CI/CD",
+      "posting_count": 5,
+      "total_postings": 8
+    },
+    {
+      "skill": "microservices",
+      "posting_count": 3,
+      "total_postings": 8
+    },
+    {
+      "skill": "Agile",
+      "posting_count": 3,
+      "total_postings": 8
+    }
+  ],
+  "experience_trends": [
+    {
+      "trend": "Intermediate",
+      "posting_count": 4,
+      "total_postings": 8
+    },
+    {
+      "trend": "Senior",
+      "posting_count": 4,
+      "total_postings": 8
+    }
+  ],
+  "education_trends": [
+    {
+      "trend": "Bachelor's degree in a related field",
+      "posting_count": 4,
+      "total_postings": 8
+    },
+    {
+      "trend": "Technical Certificate or equivalent experience",
+      "posting_count": 3,
+      "total_postings": 8
+    },
+    {
+      "trend": "Undergraduate or postgraduate degree in computer science, software engineering, or a related field",
+      "posting_count": 3,
+      "total_postings": 8
+    },
+    {
+      "trend": "Degree or diploma in Computer Engineering, Computer Science, Systems Design or a related technical field",
+      "posting_count": 1,
+      "total_postings": 8
+    }
+  ],
+  "common_responsibilities": [
+    {
+      "responsibility": "Build and maintain RESTful APIs and integrations between applications and healthcare systems",
+      "posting_count": 3,
+      "total_postings": 8
+    },
+    {
+      "responsibility": "Collaborate with cross-functional teams and participate in Agile ceremonies",
+      "posting_count": 3,
+      "total_postings": 8
+    },
+    {
+      "responsibility": "Design and implement backend services",
+      "posting_count": 3,
+      "total_postings": 8
+    },
+    {
+      "responsibility": "Write clear technical documentation including specs and API docs",
+      "posting_count": 2,
+      "total_postings": 8
+    },
+    {
+      "responsibility": "Participate in quality management reviews",
+      "posting_count": 1,
+      "total_postings": 8
+    }
+  ],
+  "comparable_salary": {
+    "currency": "CAD",
+    "pay_period": "year",
+    "minimum": 59500.0,
+    "median": 92500.0,
+    "maximum": 222500.0,
+    "postings_with_salary": 5,
+    "notes": "Salary ranges are based on data from posted job listings. Not all postings included salary information."
+  },
+  "emphasized_competencies": [
+    {
+      "skill": "collaboration",
+      "posting_count": 3,
+      "total_postings": 8
+    },
+    {
+      "skill": "technical literacy",
+      "posting_count": 2,
+      "total_postings": 8
+    },
+    {
+      "skill": "testing mindset",
+      "posting_count": 2,
+      "total_postings": 8
+    },
+    {
+      "skill": "management skills",
+      "posting_count": 1,
+      "total_postings": 8
+    },
+    {
+      "skill": "mentorship",
+      "posting_count": 2,
+      "total_postings": 8
+    }
+  ]
+}

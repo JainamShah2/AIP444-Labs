@@ -1,0 +1,104 @@
+{
+  "full_name": null,
+  "professional_summary": null,
+  "skills": [
+    "TypeScript",
+    "JavaScript",
+    "Python",
+    "SQL",
+    "HTML",
+    "CSS"
+  ],
+  "technologies": [
+    "React",
+    "Node.js",
+    "Express",
+    "Next.js",
+    "Flask",
+    "Tailwind CSS",
+    "PostgreSQL",
+    "Redis",
+    "SQLite",
+    "Docker",
+    "Git",
+    "GitHub Actions",
+    "AWS (EC2,S3)",
+    "Kubernetes (familiar)"
+  ],
+  "work_experience": [
+    {
+      "job_title": "Junior Full-Stack Developer",
+      "employer": "Northstar Commerce Inc.",
+      "dates": "May 2024 – Present",
+      "location": "Toronto, ON",
+      "responsibilities": [
+        "Build and maintain customer-facing checkout and order-tracking features in React, TypeScript, and Node.js serving 18,000+ monthly active users.",
+        "Led the migration of legacy REST inventory endpoints to a PostgreSQL-backed service with Redis caching, reducing average API response time by 42%.",
+        "Collaborated with QA and product managers to add automated integration tests in GitHub Actions, cutting post-release bug reports by 30%."
+      ],
+      "achievements": []
+    },
+    {
+      "job_title": "Software Developer Intern",
+      "employer": "Maple Leaf Digital",
+      "dates": "May 2023 – Apr 2024",
+      "location": "Toronto, ON",
+      "responsibilities": [
+        "Developed internal analytics dashboards using React and Python (Flask) to visualize weekly client campaign performance across 25+ accounts.",
+        "Refactored slow SQL reporting queries and introduced composite indexes, decreasing report generation time from 14 seconds to under 2 seconds.",
+        "Documented REST API contracts and mentored two incoming co-op students during their technical onboarding."
+      ],
+      "achievements": []
+    }
+  ],
+  "education": [
+    {
+      "qualification": "Bachelor of Science in Computer Science",
+      "institution": "University of Ontario",
+      "dates": "Graduated Apr 2024",
+      "details": [
+        "Relevant Coursework: Database Systems",
+        "Software Engineering",
+        "Distributed Systems",
+        "Web Programming"
+      ]
+    }
+  ],
+  "certifications_training": [
+    {
+      "name": "AWS Certified Cloud Practitioner",
+      "provider": null,
+      "date": "2025",
+      "status": null
+    }
+  ],
+  "projects": [
+    {
+      "name": "PulseBoard",
+      "description": "Designed a web application for small engineering teams to log incidents, assign on-call owners, and export structured post-mortem summaries.",
+      "technologies": [
+        "TypeScript",
+        "Next.js",
+        "PostgreSQL",
+        "Docker",
+        "AWS EC2"
+      ],
+      "responsibilities": [],
+      "achievements": []
+    },
+    {
+      "name": "TransitPulse",
+      "description": "Built a data ingestion pipeline using public GTFS transit feeds to identify peak-hour route bottlenecks across 12 municipal bus lines.",
+      "technologies": [
+        "Python",
+        "Flask",
+        "SQLite"
+      ],
+      "responsibilities": [],
+      "achievements": []
+    }
+  ],
+  "accomplishments": [
+    "2nd Place, CivicTech Hackathon (2024): Built an accessible community resource finder in 36 hours with a team of three."
+  ]
+}

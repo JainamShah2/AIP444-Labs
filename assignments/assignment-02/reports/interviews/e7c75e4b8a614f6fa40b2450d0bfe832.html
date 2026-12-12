@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Interview report - Oracle PL/SQL Developer</title>
+  <style>
+    :root { color-scheme: light; --ink: #172033; --muted: #596579; --line: #dce2ea; --accent: #244b83; --good: #176b44; --bad: #a42a2a; }
+    body { margin: 0; background: #f3f5f8; color: var(--ink); font: 16px/1.55 system-ui, sans-serif; }
+    main { max-width: 1000px; margin: 32px auto; padding: 0 20px 48px; }
+    h1, h2, h3 { line-height: 1.2; }
+    h1 { margin-bottom: 4px; }
+    h2 { margin-top: 0; }
+    .subtitle, .muted { color: var(--muted); }
+    .card { background: white; border: 1px solid var(--line); border-radius: 12px; padding: 22px; margin: 18px 0; box-shadow: 0 2px 8px #1720330b; }
+    .summary-grid, .score-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .metric { background: #f7f9fc; border-radius: 8px; padding: 12px; }
+    .metric strong { display: block; font-size: 1.15rem; }
+    .stages { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .stage, .badge { border-radius: 999px; padding: 3px 10px; font-size: .85rem; font-weight: 650; }
+    .stage { background: #e9eff8; color: var(--accent); }
+    .badge.valid { background: #e1f4e9; color: var(--good); }
+    .badge.invalid { background: #fde7e7; color: var(--bad); }
+    .question { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
+    .question:first-of-type { border-top: 0; padding-top: 0; }
+    .label { color: var(--muted); font-size: .9rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+    .answer, blockquote { white-space: pre-wrap; overflow-wrap: anywhere; }
+    blockquote { margin: 8px 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: #f7f9fc; }
+    ul { padding-left: 22px; }
+    @media print { body { background: white; } main { margin: 0 auto; } .card { box-shadow: none; break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="label">Interview practice report</p>
+    <h1>Oracle PL/SQL Developer</h1>
+    <p class="subtitle">
+Strategic Resources International Inc ·       2026-12-12 · Session e7c75e4b8a614f6fa40b2450d0bfe832
+    </p>
+  </header>
+
+  <section class="card">
+    <h2>Session summary</h2>
+    <div class="summary-grid">
+      <div class="metric"><span class="muted">Target role</span><strong>Oracle PL/SQL Developer</strong></div>
+      <div class="metric"><span class="muted">Company</span><strong>Strategic Resources International Inc</strong></div>
+      <div class="metric"><span class="muted">Date</span><strong>2026-12-12</strong></div>
+      <div class="metric">
+        <span class="muted">Total session cost</span>
+        <strong>$0.008866</strong>
+      </div>
+    </div>
+    <h3>Average score by dimension</h3>
+    <div class="score-grid">
+      <div class="metric"><span class="muted">Specificity</span><strong>3.33 / 5</strong></div>
+      <div class="metric"><span class="muted">Structure</span><strong>3.33 / 5</strong></div>
+      <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+      <div class="metric"><span class="muted">Relevance</span><strong>4.67 / 5</strong></div>
+      <div class="metric"><span class="muted">Evidence</span><strong>3.33 / 5</strong></div>
+    </div>
+    <div class="stages">
+<span class="stage">Resume Deep Dive</span><span class="stage">Technical</span><span class="stage">Behavioral</span>    </div>
+  </section>
+
+  <section class="card">
+    <h2>Question review</h2>
+    <article class="question">
+      <p class="label">Resume Deep Dive · q001</p>
+      <h3>Describe the legacy REST inventory endpoint migration at Northstar Commerce Inc. — what the legacy system looked like, what decisions you made in redesigning the endpoints with PostgreSQL and Redis, and how you measured the 42% response time improvement.</h3>
+      <p class="label">Follow-ups</p>
+      <ul><li>How did you approach the process of introducing Redis for caching in the new design? What challenges did you encounter?</li><li>What metrics or tools did you use to analyze the performance improvements after implementing the migration?</li></ul>
+      <p class="label">Candidate answers</p>
+<p class="answer">The legacy endpoints queried an unindexed database directly on every request. I migrated them to a normalized, indexed PostgreSQL service with Redis cache-aside and cache invalidation on writes to keep stock accurate. Comparing two-week pre- and post-migration response time logs confirmed a 42% average latency reduction.</p><p class="answer">I used a cache-aside pattern for read-heavy inventory lookups, pairing short TTLs with explicit cache invalidation on checkout and admin updates. The main challenge was preventing stale stock counts during traffic spikes, which I solved by triggering invalidation immediately after PostgreSQL transactions committed.</p><p class="answer">I tracked average and p95 API response times, Redis cache-hit rates, and PostgreSQL query execution times. I used Node.js timing middleware feeding into AWS CloudWatch dashboards, along with PostgreSQL&#39;s EXPLAIN ANALYZE to verify index usage and confirm the 42% latency drop</p>      <div class="score-grid">
+        <div class="metric"><span class="muted">Specificity</span><strong>4 / 5</strong></div>
+        <div class="metric"><span class="muted">Structure</span><strong>4 / 5</strong></div>
+        <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+        <div class="metric"><span class="muted">Relevance</span><strong>5 / 5</strong></div>
+        <div class="metric"><span class="muted">Evidence</span><strong>4 / 5</strong></div>
+      </div>
+      <p class="label">Evidence quote
+<span class="badge valid">Valid</span>
+      </p>
+<blockquote>The legacy endpoints queried an unindexed database directly on every request. I migrated them to a normalized, indexed PostgreSQL service with Redis cache-aside and cache invalidation on writes to keep stock accurate. Comparing two-week pre- and post-migration response time logs confirmed a 42% average latency reduction.</blockquote>      <p class="label">Improvement suggestion</p>
+      <p>Elaborate more on the design and transition process, especially on decisions regarding Redis caching and any challenges faced.</p>
+    </article>
+    <article class="question">
+      <p class="label">Technical · q002</p>
+      <h3>Walk through the SQL refactoring project at Maple Leaf Digital — what queries were slow, how you diagnosed the bottlenecks, what composite indexes you introduced, and how you validated the improvement from 14 seconds to under 2 seconds.</h3>
+      <p class="label">Follow-ups</p>
+      <ul><li>Can you specify the database tables and structures involved in the slow queries? What diagnostic techniques did you employ?</li><li>Once you implemented the composite indexes, how did you monitor and ensure these changes had the desired effect on query performance?</li></ul>
+      <p class="label">Candidate answers</p>
+<p class="answer">.</p><p class="answer">At Maple Leaf Digital, the slow queries joined clients, campaigns, and campaign_metrics filtered by date and account. I used EXPLAIN ANALYZE and slow-query logs to spot full table scans, then added composite indexes on (client_id, report_date), cutting report times from 14 seconds to under 2</p><p class="answer">I re-ran EXPLAIN ANALYZE to confirm the planner switched from sequential scans to index scans. In production, I monitored Flask endpoint response times and slow-query logs across several weekly reporting cycles, verifying report times stayed under 2 seconds without hurting write performance</p>      <div class="score-grid">
+        <div class="metric"><span class="muted">Specificity</span><strong>2 / 5</strong></div>
+        <div class="metric"><span class="muted">Structure</span><strong>2 / 5</strong></div>
+        <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+        <div class="metric"><span class="muted">Relevance</span><strong>4 / 5</strong></div>
+        <div class="metric"><span class="muted">Evidence</span><strong>2 / 5</strong></div>
+      </div>
+      <p class="label">Evidence quote
+<span class="badge valid">Valid</span>
+      </p>
+<blockquote>.</blockquote>      <p class="label">Improvement suggestion</p>
+      <p>Provide a detailed walkthrough of the SQL refactoring project, specifically discussing the slow queries and diagnostics thoroughly without leaving gaps in information.</p>
+    </article>
+    <article class="question">
+      <p class="label">Behavioral · q003</p>
+      <h3>Can you describe a specific instance of working with QA and product managers at Northstar Commerce Inc. — how decisions were made across roles, how you handled competing priorities, and what the outcome was?</h3>
+      <p class="label">Follow-ups</p>
+      <ul><li>How did you facilitate communication between the QA and product teams to ensure everyone was aligned on priorities?</li><li>What specific metrics did you use to measure the success of your collaboration and the impact of the changes you implemented?</li></ul>
+      <p class="label">Candidate answers</p>
+<p class="answer">When launching a checkout update, PMs wanted faster releases while QA wanted broader test coverage. We compromised by prioritizing automated GitHub Actions integration tests for critical payment and cart flows first, deferring edge cases. This kept our release schedule on track and cut post-release bug reports by 30%.</p><p class="answer">I set up brief weekly syncs and a shared backlog mapping features to required test coverage. By tying GitHub Actions test results directly to our release checklist, both QA and product managers had clear visibility into risks and timelines, keeping everyone aligned without slowing down sprints.</p><p class="answer">I primarily tracked post-release bug reports, which dropped by 30% after adding our automated integration tests. We also monitored GitHub Actions pipeline pass rates, test coverage on critical checkout flows, and sprint release velocity to ensure quality improved without delaying product launches</p>      <div class="score-grid">
+        <div class="metric"><span class="muted">Specificity</span><strong>4 / 5</strong></div>
+        <div class="metric"><span class="muted">Structure</span><strong>4 / 5</strong></div>
+        <div class="metric"><span class="muted">Technical Accuracy</span><strong>N/A</strong></div>
+        <div class="metric"><span class="muted">Relevance</span><strong>5 / 5</strong></div>
+        <div class="metric"><span class="muted">Evidence</span><strong>4 / 5</strong></div>
+      </div>
+      <p class="label">Evidence quote
+<span class="badge valid">Valid</span>
+      </p>
+<blockquote>When launching a checkout update, PMs wanted faster releases while QA wanted broader test coverage. We compromised by prioritizing automated GitHub Actions integration tests for critical payment and cart flows first, deferring edge cases. This kept our release schedule on track and cut post-release bug reports by 30%.</blockquote>      <p class="label">Improvement suggestion</p>
+      <p>Enhance the explanation of metrics used to gauge success in the collaboration process.</p>
+    </article>
+  </section>
+
+  <section class="card">
+    <h2>What to practice</h2>
+    <h3>Top strength</h3>
+    <p>The candidate demonstrated a thorough understanding of database optimization techniques and provided concrete examples of performance improvements, particularly with the SQL refactoring project.</p>
+    <h3>Top weakness</h3>
+    <p>The response for the SQL refactoring project was incomplete with only a single character (&#39;.&#39;) given in the first answer, which negatively impacted the overall depth of information provided.</p>
+    <h3>Practice items</h3>
+    <ul>
+      <li><strong>Expand Technical Answers</strong> — For future interviews, prepare comprehensive responses to questions by detailing both the problem and the solution, including any tools or methodologies used.
+      </li>
+      <li><strong>Provide Detailed Follow-Up Communication Examples</strong> — Practice giving specific examples of communication strategies used in teamwork scenarios, focusing on how to navigate competing priorities within teams, perhaps through role-playing or mock interviews.
+      </li>
+      <li><strong>Utilize Metrics in Success Evaluation</strong> — Prepare to discuss metrics used to evaluate past projects, ensuring you can tie metrics back to outcomes and decisions made during the process, by reviewing past experiences and quantifying results.
+      </li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
